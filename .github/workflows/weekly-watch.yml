@@ -1,0 +1,117 @@
+name: Weekly Watch
+
+on:
+  schedule:
+    - cron: '30 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Clone upstream repository
+        run: git clone --depth 1 https://github.com/xai-org/x-algorithm /tmp/x-algorithm
+
+      - name: Generate snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p snapshots
+
+          had_previous=0
+          if [ -f snapshots/latest.json ]; then
+            cp snapshots/latest.json /tmp/previous.json
+            had_previous=1
+          fi
+
+          set +e
+          python x_algorithm_watch.py \
+            --repo-dir /tmp/x-algorithm \
+            --state snapshots/latest.json \
+            --fail-on-change \
+            --format md \
+            --diff-only > /tmp/diff.md
+          exit_code=$?
+          set -e
+
+          if [ "$exit_code" -ne 0 ] && [ "$exit_code" -ne 2 ]; then
+            echo "x_algorithm_watch.py failed with exit code $exit_code" >&2
+            exit "$exit_code"
+          fi
+
+          python x_algorithm_watch.py \
+            --repo-dir /tmp/x-algorithm \
+            --format md > snapshots/latest.md
+
+          if [ "$had_previous" -eq 1 ] && [ "$exit_code" -eq 2 ]; then
+            python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          prev = json.loads(Path("/tmp/previous.json").read_text(encoding="utf-8"))
+          curr = json.loads(Path("snapshots/latest.json").read_text(encoding="utf-8"))
+          diff_lines = Path("/tmp/diff.md").read_text(encoding="utf-8").splitlines()
+
+          body = []
+          in_changes = False
+          for line in diff_lines:
+              if line.strip() == "## Changes":
+                  in_changes = True
+                  continue
+              if in_changes:
+                  body.append(line)
+          if not body:
+              body = [line for line in diff_lines if not line.startswith("# x-algorithm-watch")]
+
+          while body and not body[0].strip():
+              body.pop(0)
+          while body and not body[-1].strip():
+              body.pop()
+
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          prev_commit = prev.get("commit", "unknown")
+          curr_commit = curr.get("commit", "unknown")
+
+          entry = (
+              f"\n## {today}\n\n"
+              f"- Previous commit: `{prev_commit}`\n"
+              f"- New commit: `{curr_commit}`\n\n"
+              + "\n".join(body)
+              + "\n"
+          )
+
+          changelog = Path("snapshots/CHANGELOG.md")
+          if not changelog.exists():
+              changelog.write_text("# Snapshot changelog\n" + entry, encoding="utf-8")
+          else:
+              existing = changelog.read_text(encoding="utf-8").rstrip("\n") + "\n"
+              changelog.write_text(existing + entry, encoding="utf-8")
+          PY
+          fi
+
+      - name: Commit updated snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "$(git status --porcelain snapshots/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add snapshots/
+            git commit -m "chore: update x-algorithm snapshots"
+            git push origin HEAD:main
+          else
+            echo "No snapshot changes to commit."
+          fi

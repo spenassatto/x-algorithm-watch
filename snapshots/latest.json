@@ -1,0 +1,582 @@
+{
+  "source": "local clone",
+  "commit": "303c941",
+  "params": [
+    {
+      "name": "FavoriteWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_favorite_weight",
+      "value": 0.708
+    },
+    {
+      "name": "ReplyWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_reply_weight",
+      "value": 5.0
+    },
+    {
+      "name": "RetweetWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_retweet_weight",
+      "value": 1.0
+    },
+    {
+      "name": "PhotoExpandWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_photo_expand_weight",
+      "value": 0.05
+    },
+    {
+      "name": "VideoOpenWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_video_open_weight",
+      "value": 0.0
+    },
+    {
+      "name": "ClickWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_click_weight",
+      "value": 0.274
+    },
+    {
+      "name": "OpenLinkWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_open_link_weight",
+      "value": 0.2
+    },
+    {
+      "name": "ProfileClickWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_profile_click_weight",
+      "value": 0.0
+    },
+    {
+      "name": "VqvWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_vqv_weight",
+      "value": 0.0
+    },
+    {
+      "name": "ShareWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_share_weight",
+      "value": 2.118
+    },
+    {
+      "name": "ShareViaDmWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_share_via_dm_weight",
+      "value": 5.0
+    },
+    {
+      "name": "ShareViaCopyLinkWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_share_via_copy_link_weight",
+      "value": 20.0
+    },
+    {
+      "name": "DwellWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_dwell_weight",
+      "value": 0.05
+    },
+    {
+      "name": "QuoteWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_quote_weight",
+      "value": 7.0
+    },
+    {
+      "name": "QuotedClickWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_quoted_click_weight",
+      "value": 0.05
+    },
+    {
+      "name": "QuotedVqvWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_quoted_vqv_weight",
+      "value": 0.0
+    },
+    {
+      "name": "ContDwellTimeWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_cont_dwell_time_weight",
+      "value": 0.0075
+    },
+    {
+      "name": "ContClickDwellTimeWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_cont_click_dwell_time_weight",
+      "value": 0.385
+    },
+    {
+      "name": "VideoContinuationWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_video_continuation_weight",
+      "value": 0.005
+    },
+    {
+      "name": "UserVideoContinuationWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_user_video_continuation_weight",
+      "value": 0.0
+    },
+    {
+      "name": "ProfileVisitSecsWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_profile_visit_secs_weight",
+      "value": 0.01
+    },
+    {
+      "name": "FutureTime5mWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_future_time_5m_weight",
+      "value": 0.000225
+    },
+    {
+      "name": "DormantInNetworkFavoriteWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_dormant_in_network_favorite_weight",
+      "value": 0.0
+    },
+    {
+      "name": "DormantInNetworkDwellWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_dormant_in_network_dwell_weight",
+      "value": 0.0
+    },
+    {
+      "name": "DormantInNetworkLargeDwellWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_dormant_in_network_large_dwell_weight",
+      "value": 0.0
+    },
+    {
+      "name": "DormantInNetworkLargeFavoriteWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_dormant_in_network_large_favorite_weight",
+      "value": 0.0
+    },
+    {
+      "name": "DormantInNetworkRetweetWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_dormant_in_network_retweet_weight",
+      "value": 0.0
+    },
+    {
+      "name": "DormantInNetworkFavoriteOrRetweetWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_dormant_in_network_favorite_or_retweet_weight",
+      "value": 0.0
+    },
+    {
+      "name": "FollowAuthorWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_follow_author_weight",
+      "value": 4.0
+    },
+    {
+      "name": "PostUnexploredWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_post_unexplored_weight",
+      "value": 0.02
+    },
+    {
+      "name": "PostUnexploredIncludeOutOfNetwork",
+      "type": "bool",
+      "switch": "rust_home_mixer_post_unexplored_include_out_of_network",
+      "value": true
+    },
+    {
+      "name": "PostVideoWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_post_video_weight",
+      "value": 25.0
+    },
+    {
+      "name": "GrokAnalyzeWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_grok_analyze_weight",
+      "value": 0.0
+    },
+    {
+      "name": "CompletionWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_completion_weight",
+      "value": 0.0
+    },
+    {
+      "name": "CompletionMinVideoDurationMs",
+      "type": "i32",
+      "switch": "rust_home_mixer_completion_min_video_duration_ms",
+      "value": 30000
+    },
+    {
+      "name": "NotInterestedWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_not_interested_weight",
+      "value": -61.8
+    },
+    {
+      "name": "BlockAuthorWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_block_author_weight",
+      "value": -31.2
+    },
+    {
+      "name": "MuteAuthorWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_mute_author_weight",
+      "value": -58.8
+    },
+    {
+      "name": "ReportWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_report_weight",
+      "value": -234.0
+    },
+    {
+      "name": "NotDwelledWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_not_dwelled_weight",
+      "value": -0.02
+    },
+    {
+      "name": "NotDwelledPowerExponent",
+      "type": "f64",
+      "switch": "rust_home_mixer_not_dwelled_power_exponent",
+      "value": 0.0
+    },
+    {
+      "name": "NotDwelledPowerOffset",
+      "type": "f64",
+      "switch": "rust_home_mixer_not_dwelled_power_offset",
+      "value": 0.0
+    },
+    {
+      "name": "ValueModelMode",
+      "type": "String",
+      "switch": "rust_home_mixer_value_model_mode",
+      "value": "weighted"
+    },
+    {
+      "name": "MultiplicativeVmEngageBias",
+      "type": "f64",
+      "switch": "rust_home_mixer_multiplicative_vm_engage_bias",
+      "value": 0.0
+    },
+    {
+      "name": "MinVideoDurationMs",
+      "type": "i32",
+      "switch": "rust_home_mixer_min_video_duration_ms",
+      "value": 10000
+    },
+    {
+      "name": "EnableQuotedVqvDurationCheck",
+      "type": "bool",
+      "switch": "rust_home_mixer_enable_quoted_vqv_duration_check",
+      "value": false
+    },
+    {
+      "name": "BidirectionalFollowReplyWeightBoost",
+      "type": "f64",
+      "switch": "rust_home_mixer_bidirectional_follow_reply_weight_boost",
+      "value": 15.0
+    },
+    {
+      "name": "BidirectionalFollowDwellWeightBoost",
+      "type": "f64",
+      "switch": "rust_home_mixer_bidirectional_follow_dwell_weight_boost",
+      "value": 0.0
+    },
+    {
+      "name": "WeightPerturbationSigma",
+      "type": "f64",
+      "switch": "rust_home_mixer_weight_perturbation_sigma",
+      "value": 0.0
+    },
+    {
+      "name": "WeightPerturbationSalt",
+      "type": "String",
+      "switch": "rust_home_mixer_weight_perturbation_salt",
+      "value": ""
+    },
+    {
+      "name": "EnableAuthorDiversity",
+      "type": "bool",
+      "switch": "rust_home_mixer_enable_author_diversity",
+      "value": true
+    },
+    {
+      "name": "AuthorDiversityDecay",
+      "type": "f64",
+      "switch": "rust_home_mixer_author_diversity_decay",
+      "value": 0.5
+    },
+    {
+      "name": "AuthorDiversityFloor",
+      "type": "f64",
+      "switch": "rust_home_mixer_author_diversity_floor",
+      "value": 0.25
+    },
+    {
+      "name": "EnableOonRescoreForInNetworkRepliesRetweets",
+      "type": "bool",
+      "switch": "rust_home_mixer_enable_oon_rescore_for_in_network_replies_retweets",
+      "value": true
+    },
+    {
+      "name": "MultiplierPreOffset",
+      "type": "bool",
+      "switch": "rust_home_mixer_multiplier_pre_offset",
+      "value": false
+    },
+    {
+      "name": "AuthorExplorationBonus",
+      "type": "f64",
+      "switch": "rust_home_mixer_author_exploration_bonus",
+      "value": 0.0
+    },
+    {
+      "name": "TopicOonWeightFactor",
+      "type": "f64",
+      "switch": "rust_home_mixer_topic_oon_weight_factor",
+      "value": 0.5
+    },
+    {
+      "name": "OonWeightFactor",
+      "type": "f64",
+      "switch": "rust_home_mixer_oon_weight_factor",
+      "value": 0.75
+    },
+    {
+      "name": "OonEngagementWeightFactor",
+      "type": "f64",
+      "switch": "rust_home_mixer_oon_engagement_weight_factor",
+      "value": -1.0
+    },
+    {
+      "name": "OonDwellTimeWeightFactor",
+      "type": "f64",
+      "switch": "rust_home_mixer_oon_dwell_time_weight_factor",
+      "value": -1.0
+    },
+    {
+      "name": "InNetworkEngagementWeightFactor",
+      "type": "f64",
+      "switch": "rust_home_mixer_in_network_engagement_weight_factor",
+      "value": -1.0
+    },
+    {
+      "name": "InNetworkDwellTimeWeightFactor",
+      "type": "f64",
+      "switch": "rust_home_mixer_in_network_dwell_time_weight_factor",
+      "value": -1.0
+    },
+    {
+      "name": "NewUserAgeThresholdSecs",
+      "type": "u64",
+      "switch": "rust_home_mixer_new_user_age_threshold_secs",
+      "value": 0
+    },
+    {
+      "name": "NewUserOonWeightFactor",
+      "type": "f64",
+      "switch": "rust_home_mixer_new_user_oon_weight_factor",
+      "value": 1e-05
+    },
+    {
+      "name": "ComputeValueModel",
+      "type": "bool",
+      "switch": "rust_home_mixer_vm_ranker_compute_value_model",
+      "value": true
+    },
+    {
+      "name": "DppEnabled",
+      "type": "bool",
+      "switch": "rust_home_mixer_vm_ranker_dpp_enabled",
+      "value": true
+    },
+    {
+      "name": "TopicDppEnabled",
+      "type": "bool",
+      "switch": "rust_home_mixer_vm_ranker_topic_dpp_enabled",
+      "value": false
+    },
+    {
+      "name": "DppTheta",
+      "type": "f64",
+      "switch": "rust_home_mixer_vm_ranker_dpp_theta",
+      "value": 0.65
+    },
+    {
+      "name": "DppMaxSelectedRank",
+      "type": "u32",
+      "switch": "rust_home_mixer_vm_ranker_dpp_max_selected_rank",
+      "value": 150
+    },
+    {
+      "name": "DppGreedyOrder",
+      "type": "bool",
+      "switch": "rust_home_mixer_vm_ranker_dpp_greedy_order",
+      "value": false
+    },
+    {
+      "name": "DppWindow",
+      "type": "u32",
+      "switch": "rust_home_mixer_vm_ranker_dpp_window",
+      "value": 0
+    },
+    {
+      "name": "DppWindowHalfDistance",
+      "type": "f64",
+      "switch": "rust_home_mixer_vm_ranker_dpp_window_half_distance",
+      "value": 2.5
+    },
+    {
+      "name": "DppWindowSidLambda",
+      "type": "f64",
+      "switch": "rust_home_mixer_vm_ranker_dpp_window_sid_lambda",
+      "value": 0.5
+    },
+    {
+      "name": "ExcludeIneligibleEngagementHeads",
+      "type": "bool",
+      "switch": "rust_home_mixer_vm_ranker_exclude_ineligible_engagement_heads",
+      "value": true
+    },
+    {
+      "name": "ContentDedupEnabled",
+      "type": "bool",
+      "switch": "rust_home_mixer_vm_ranker_content_dedup_enabled",
+      "value": true
+    },
+    {
+      "name": "ContentDedupUseMd5",
+      "type": "bool",
+      "switch": "rust_home_mixer_vm_ranker_content_dedup_use_md5",
+      "value": true
+    },
+    {
+      "name": "UserDebiasEnabled",
+      "type": "bool",
+      "switch": "rust_home_mixer_vm_ranker_user_debias_enabled",
+      "value": true
+    },
+    {
+      "name": "UserDebiasAlpha",
+      "type": "f64",
+      "switch": "rust_home_mixer_vm_ranker_user_debias_alpha",
+      "value": 1.0
+    },
+    {
+      "name": "UserDebiasClipLogit",
+      "type": "f64",
+      "switch": "rust_home_mixer_vm_ranker_user_debias_clip_logit",
+      "value": 1.0
+    },
+    {
+      "name": "UserDebiasHeads",
+      "type": "String",
+      "switch": "rust_home_mixer_vm_ranker_user_debias_heads",
+      "value": "fav,reply,retweet,quote,click,share,share_copylink,share_dm"
+    },
+    {
+      "name": "UserDebiasHeadAlpha",
+      "type": "String",
+      "switch": "rust_home_mixer_vm_ranker_user_debias_head_alpha",
+      "value": ""
+    },
+    {
+      "name": "UserDebiasHeadClipLogit",
+      "type": "String",
+      "switch": "rust_home_mixer_vm_ranker_user_debias_head_clip_logit",
+      "value": ""
+    },
+    {
+      "name": "UserDebiasMaxArtifactAgeSecs",
+      "type": "f64",
+      "switch": "rust_home_mixer_vm_ranker_user_debias_max_artifact_age_secs",
+      "value": 86400.0
+    },
+    {
+      "name": "UserDebiasUseAltArtifact",
+      "type": "bool",
+      "switch": "rust_home_mixer_vm_ranker_user_debias_use_alt_artifact",
+      "value": false
+    },
+    {
+      "name": "NegativityDemotionEnabled",
+      "type": "bool",
+      "switch": "rust_home_mixer_vm_ranker_negativity_demotion_enabled",
+      "value": false
+    },
+    {
+      "name": "NegativityDemotionMultiplier",
+      "type": "f64",
+      "switch": "rust_home_mixer_vm_ranker_negativity_demotion_multiplier",
+      "value": 0.3
+    },
+    {
+      "name": "NegativityDemotionRepostLikeRatio",
+      "type": "f64",
+      "switch": "rust_home_mixer_vm_ranker_negativity_demotion_repost_like_ratio",
+      "value": 0.07
+    },
+    {
+      "name": "NegativityDemotionMinLikes",
+      "type": "u32",
+      "switch": "rust_home_mixer_vm_ranker_negativity_demotion_min_likes",
+      "value": 50
+    },
+    {
+      "name": "NegativityDemotionRequireBoth",
+      "type": "bool",
+      "switch": "rust_home_mixer_vm_ranker_negativity_demotion_require_both",
+      "value": false
+    },
+    {
+      "name": "NegativityDemotionOpenLinkRatio",
+      "type": "f64",
+      "switch": "rust_home_mixer_vm_ranker_negativity_demotion_open_link_ratio",
+      "value": 1.5
+    },
+    {
+      "name": "NegativityDemotionReferenceSize",
+      "type": "u32",
+      "switch": "rust_home_mixer_vm_ranker_negativity_demotion_reference_size",
+      "value": 35
+    },
+    {
+      "name": "CriticWeight",
+      "type": "f64",
+      "switch": "rust_home_mixer_vm_ranker_critic_weight",
+      "value": 0.0
+    },
+    {
+      "name": "CriticPoolTopK",
+      "type": "u32",
+      "switch": "rust_home_mixer_vm_ranker_critic_pool_top_k",
+      "value": 200
+    }
+  ],
+  "signals": [
+    "Has Missing Client Events",
+    "TFE Top Country",
+    "Account Language",
+    "Num Replies Last 24 Hours",
+    "Follower Count",
+    "Has Risky User Safety Label",
+    "Num Legit Blocks Received Last 24 Hours",
+    "Reply Was Pasted"
+  ],
+  "logged_fields": [
+    "is_pasted",
+    "user_agent",
+    "composition_source",
+    "app_attestation_status",
+    "has_risky_user_safety_label",
+    "num_legit_blocks_received_last_24hrs"
+  ]
+}

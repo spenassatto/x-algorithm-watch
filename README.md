@@ -1,5 +1,7 @@
 # x-algorithm-watch
 
+[![CI](https://github.com/spenassatto/x-algorithm-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/spenassatto/x-algorithm-watch/actions/workflows/ci.yml)
+
 Zero-dependency Python 3.10+ CLI that snapshots and diffs ranking parameters and reply anti-spam signals in [xai-org/x-algorithm](https://github.com/xai-org/x-algorithm).
 
 ## What it tracks
@@ -60,6 +62,10 @@ x-algorithm-watch --version
 On the first run with `--state .state.json`, the file does not exist yet. The CLI saves the current snapshot as the baseline and reports `Baseline saved.`.
 
 On subsequent runs, it loads the previous snapshot, compares parameters (treating numerically equal values like `7` and `7.0` as unchanged), signals, and logged fields, prints the diff, and updates the state file unless `--no-save` is passed.
+
+## Automated Weekly Snapshots
+
+A GitHub Actions workflow runs every Monday at 11:30 UTC to clone `xai-org/x-algorithm` and refresh `snapshots/latest.md` (human-readable report) and `snapshots/latest.json` (machine-readable baseline). When tracked values change relative to the previous snapshot, it appends a dated entry to `snapshots/CHANGELOG.md`; otherwise the changelog is left untouched. The workflow can also be triggered manually via `workflow_dispatch`.
 
 ## Running tests
 
